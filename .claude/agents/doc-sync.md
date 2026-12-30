@@ -32,7 +32,7 @@ Priority 1 (Always Update):
 
 Priority 2 (Update When Relevant):
 ├── README.md                                       # User-facing features
-├── CLAUDE.md                                       # AI collaboration guide
+├── AGENTS.md                                       # AI collaboration guide
 └── docs/versions/v*/[feature]/PHASE2_DESIGN.md    # Architecture (if changed)
 
 Priority 3 (Reference Only):
@@ -89,9 +89,9 @@ Do NOT update README for:
 - Bug fixes (unless major)
 - Code organization changes
 
-### 4. Update CLAUDE.md (if process/convention changed)
+### 4. Update AGENTS.md (if process/convention changed)
 
-Update CLAUDE.md when:
+Update AGENTS.md when:
 
 - New code convention established
 - New directory/file pattern created
@@ -123,7 +123,7 @@ Update design docs when:
 - Examples and screenshots where helpful
 - Chinese and English as appropriate for this project
 
-### CLAUDE.md Style
+### AGENTS.md Style
 
 - Imperative mood ("Use Zod for validation")
 - Code examples for patterns
@@ -154,7 +154,7 @@ After analyzing changes, provide:
 [Show the diff or new content]
 
 ### No Update Needed
-- CLAUDE.md: No new conventions introduced
+- AGENTS.md: No new conventions introduced
 - DESIGN.md: Architecture unchanged
 ```
 

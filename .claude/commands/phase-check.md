@@ -8,7 +8,7 @@ Verify that the current development phase requirements are met before proceeding
 
 ## Development Phases
 
-From `.claude/rules/development-process.md`:
+Use the checkpoints below for this project.
 
 | Phase | Deliverable | Checkpoint |
 |-------|-------------|------------|
@@ -53,7 +53,7 @@ After all tasks complete (Phase 5 testing):
 - [ ] All tasks on todo list completed
 - [ ] Final integration testing done
 - [ ] Security audit passed
-- [ ] Documentation current (README, CLAUDE.md)
+- [ ] Documentation current (README, AGENTS.md)
 - [ ] CHANGELOG updated
 - [ ] Deployment checklist prepared
 

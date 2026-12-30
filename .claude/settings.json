@@ -24,7 +24,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "FILE_PATH=$(echo \"$TOOL_INPUT\" | jq -r '.file_path // empty'); if echo \"$FILE_PATH\" | grep -q 'supabase/migrations/'; then echo '{\"feedback\": \"Migration file created! Remember to: 1) Apply migration to database, 2) Regenerate types: npx supabase gen types typescript --project-id PROJECT_ID > src/lib/database/types.ts, 3) Verify compilation: npx tsc --noEmit\"}'; fi"
+            "command": "FILE_PATH=$(echo \"$TOOL_INPUT\" | jq -r '.file_path // empty'); if echo \"$FILE_PATH\" | grep -q 'supabase/migrations/'; then echo '{\"feedback\": \"Migration file created! Remember to: After an approved migration follow .claude/commands/types.md to regenerate and check database.types.ts. Preserve the handwritten types.ts.\"}'; fi"
           }
         ]
       }

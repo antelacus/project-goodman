@@ -11,7 +11,7 @@ Apply these rules when working with database migrations or schema changes.
 
 After ANY migration change, you MUST:
 
-1. **Regenerate types**: `npx supabase gen types typescript --project-id <id> > src/lib/database/types.ts`
+1. **Regenerate types** following `.claude/commands/types.md`.
 2. **Verify types compile**: `npx tsc --noEmit`
 3. **Test affected queries**: Ensure code using changed tables still works
 
@@ -73,15 +73,6 @@ ON new_table FOR SELECT
 USING (auth.uid() = user_id);
 ```
 
-## Type Generation Command
-
-```bash
-# From project root
-npx supabase gen types typescript \
-  --project-id YOUR_PROJECT_ID \
-  > src/lib/database/types.ts
-```
-
 ## Schema Validation
 
 Before applying migrations:
@@ -92,7 +83,7 @@ Before applying migrations:
 
 ## Known Issues
 
-From `.claude/rules/known-issues.md`:
+Historical observations only. Verify against the current schema and diagnostics before relying on them.
 
 - Vector index (IVFFlat) not created yet (small data volume)
 - 12 database indexes currently unused
@@ -101,6 +92,6 @@ From `.claude/rules/known-issues.md`:
 ## Key Files Reference
 
 - `supabase/migrations/` - All migration files
-- `src/lib/database/types.ts` - Auto-generated types (627 LOC)
+- `src/lib/database/database.types.ts` - Generated types
 - `src/lib/database/supabase.ts` - Supabase client
 - `src/lib/database/redis.ts` - Redis client for caching

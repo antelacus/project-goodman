@@ -59,18 +59,7 @@ For new indexes:
 
 ### 6. Type Synchronization
 
-After migration approval, regenerate types and verify compilation:
-
-```bash
-# Discover project ID from existing types or env
-grep -r "project-id\|project_id" supabase/.env* 2>/dev/null || echo "Check supabase config for project ID"
-
-# Regenerate types (project ID from supabase config)
-npx supabase gen types typescript --project-id "$PROJECT_ID" > src/lib/database/types.ts
-
-# Verify types compile
-npx tsc --noEmit
-```
+After an approved migration, follow `.claude/commands/types.md` to regenerate and verify the types.
 
 ## Validation Output Format
 
@@ -98,7 +87,7 @@ npx tsc --noEmit
 
 ### Code Impact
 Files that may need updates:
-- `src/lib/database/types.ts` - Regenerate after migration
+- `src/lib/database/database.types.ts` - Regenerate after migration
 - `src/app/api/documents/route.ts` - Uses documents table
 
 ### RLS Policies
@@ -121,7 +110,7 @@ Files that may need updates:
 1. [Action item]
 
 ### Post-Migration Actions
-1. Regenerate types: `npx supabase gen types typescript ...`
+1. Regenerate types following `.claude/commands/types.md`
 2. Run type check: `npx tsc --noEmit`
 3. Test affected endpoints
 ```

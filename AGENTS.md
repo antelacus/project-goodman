@@ -1,11 +1,43 @@
-# Repository Guidelines
+# Project Goodman
 
-## Project Structure & Module Organization
+## Project Context
 
-- `src/app` holds Next.js App Router pages, layouts, and API routes.
-- `src/components`, `src/hooks`, `src/lib`, `src/store`, and `src/types` contain shared UI, hooks, utilities, state, and type definitions.
-- `tests/unit` contains Vitest unit tests (`*.test.ts`).
-- `public/` stores static assets, `docs/` has supporting docs, `scripts/` holds one-off tooling, `supabase/` contains database config/migrations, and `data/` stores project data artifacts.
+**Product**: AI-powered financial assistant for enterprise accounting departments
+
+**Project Stage**: Evolving from demonstration project to production-ready tool
+
+**Target Users**:
+
+- **Primary**: Financial personnel in accounting departments (会计部门财务人员)
+- **Secondary**: Recruiters, hiring managers evaluating the project
+
+**Core Value**:
+
+- Reduce time on repetitive financial calculations and compliance lookups
+- AI-guided workflows instead of complex menu navigation
+- Natural language interaction with financial data and regulations
+- Transparency in AI reasoning, document sources, calculation steps
+
+**Design Philosophy**:
+
+- **Unified workspace**: Single entry point (工作台), AI routes to capabilities
+- **Fewer choices, more guidance**: AI decides tools, user focuses on questions
+- **Professional aesthetic**: Corporate style conveying security and reliability
+
+---
+
+## Tech Stack
+
+| Category | Choice |
+|----------|--------|
+| Frontend | Next.js, React, Tailwind CSS (versions: `package.json`) |
+| Backend | Supabase (PostgreSQL + PGroonga keyword search) |
+| AI | OpenAI-compatible relay; model and limits in `src/lib/ai/config.ts`, all calls through `src/lib/ai/` |
+| Storage | Supabase Storage (`document-files` bucket) |
+| Cache/Sessions | Redis |
+| Libraries | Zod, bcryptjs, mathjs, exceljs |
+
+---
 
 ## Build, Test, and Development Commands
 
@@ -43,7 +75,36 @@
 ## Git Workflow
 
 - Default: work directly on `development`; never create a new git worktree unless the user explicitly requests it.
-- If a worktree is explicitly requested, follow the global worktree flow.
+- For an explicitly requested worktree, use the agreed branch and location.
+
+## Project tools
+
+- Load `.claude/rules/code-conventions.md` for project conventions. Follow project-specific rules where they refine global defaults.
+- Use the existing project roles, commands and skills in `.claude/` when relevant. After an authorized migration, follow `.claude/commands/types.md`. The handwritten database export file must stay intact.
+- Current release planning lives in `docs/features/release-pipeline/TRACK.md`. Use the active workflows below for today's deployments.
+
+## Deployment
+
+Pushing to `main` triggers production. Check `.github/workflows/deploy.yml` and `.github/workflows/deploy-staging.yml`. For manual deployment, follow `.claude/commands/deploy.md`, show the command and wait for explicit approval.
+
+**Production**: Docker on VPS (port 3000)
+
+- `goodman` container (Next.js app)
+- `goodman-redis` container (Redis)
+- nginx reverse proxy + SSL
+- `docker-compose.yml` in `$GOODMAN_PROD_DIR/`
+
+**Staging**: Docker on same VPS (port 3001)
+
+- Auto-deploys when pushing to `development` branch
+- Runs smoke tests (health, auth, sessions, reports)
+- Directory: `$GOODMAN_STAGING_DIR/`
+
+**Paths**: `$DEPLOY_HOME`, `$GOODMAN_PROD_DIR`, `$GOODMAN_STAGING_DIR` in docs and workflows are the VPS paths, kept out of the public repo. Values: `$GOODMAN_DATA_DIR/deploy.env` locally, the same-named GitHub Secrets in workflows.
+
+**Development**: `npm run dev` (local Node.js with hot reload)
+
+---
 
 ## Configuration & Security Tips
 
@@ -51,7 +112,48 @@
 - CI builds rely on placeholder env values; document any new required vars.
 - Database setup and migrations live in `supabase/`.
 
-## Agent Instructions
+## Key Directories
 
-- Load project-specific guidance from: `./.claude/rules/`.
-- If rules conflict, project-specific guidance overrides global defaults.
+Keep shared hooks in `src/hooks/`, state in `src/store/`, shared types in `src/types/`, assets in `public/`, project tooling in `scripts/` and project data artifacts in `data/`.
+
+```
+src/app/                    # Next.js App Router
+  ├── (landing)/            # Public landing page
+  ├── (workspace)/          # Workspace (chat, documents, help)
+  └── api/                  # API routes (chat, admin, documents, quick-actions)
+
+src/lib/                    # Core business logic
+  ├── ai/                   # The only door to the AI SDK; prompts/ holds the .md prompt templates
+  ├── citations/            # Evidence ids → article references in answers
+  ├── database/             # Supabase, Redis clients
+  ├── documents/            # Document processing (chunker, parser, storage)
+  ├── extraction/           # Statement extraction, regulation splitter
+  ├── financial/            # Financial domain (preset-functions, metrics)
+  ├── search/               # Keyword search (PGroonga) over regulations and the knowledge library
+  ├── security/             # Auth, session, rate-limiter
+  ├── tools/                # Agent tool definitions
+  └── workflows/            # LangGraph workflows
+
+src/components/             # React components
+  ├── chat/                 # Chat UI
+  ├── layout/               # Navbar, Sidebar
+  └── documents/            # Document UI
+
+supabase/migrations/        # Database migrations
+docs/                       # Development documentation
+tests/                      # Test scripts
+```
+
+---
+
+## Living Documentation
+
+| Document | Contents |
+|----------|----------|
+| [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md) | Product roadmap, version planning |
+| [docs/TECHNICAL_DEBT.md](docs/TECHNICAL_DEBT.md) | Technical debt, known limitations, gotchas |
+| [docs/DEPLOYMENT_CHECKLIST.md](docs/DEPLOYMENT_CHECKLIST.md) | Deployment checklist |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture, deployment topology, data flows |
+| [docs/SECURITY.md](docs/SECURITY.md) | Security boundaries, key management, disclosure process |
+| [docs/INCIDENT_RUNBOOK.md](docs/INCIDENT_RUNBOOK.md) | Incident response, rollback procedures |
+| [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) | Sentry (errors + performance) + UptimeRobot setup and usage |
