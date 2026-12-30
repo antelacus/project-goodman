@@ -9,7 +9,7 @@
   3. 部署底线：CI 拦截部署；镜像在 CI 构建一次，经 SSH 送到 VPS，staging 与生产用同一镜像，VPS 不再构建；核对 served SHA；检查失败自动回滚；部署成功自动打 tag；构建后用 Trivy 扫描镜像（钉版本与 sha256 下载二进制，不用 trivy-action；做法同 antelacus `branch.yml` 的 `image` 任务），有修复版本的高危及以上漏洞拦截发布
   4. 密钥移出构建产物：`Dockerfile` 的构建参数只有 `NEXT_PUBLIC_*`，以 `docker build --check` 与镜像检查强制
   5. 漂移：开启 Dependabot 安全提醒（不开自动 PR）；CI 检查 `.nvmrc` 与镜像的 Node 版本一致、且未过 EOL
-  6. 文档与工具：`docs/architecture/DECISIONS.md`（分支模式、无技术债政策、Dependabot 只开提醒、公开仓库）；文档预算检查与 post-merge 钩子；`DEPLOYMENT_CHECKLIST.md`、`CLAUDE.md` 的部署一节与新流程对齐；`docs/FEEDBACK.md`
+  6. 文档与工具：`docs/architecture/DECISIONS.md`（分支模式、无技术债政策、Dependabot 只开提醒、公开仓库）；文档预算检查与 post-merge 钩子；`DEPLOYMENT_CHECKLIST.md`、`AGENTS.md` 的部署一节与新流程对齐；`docs/FEEDBACK.md`
 - 明确不做：新功能；TD-026 命名重构；其余技术债按 Phase 0 裁定处理
 - 全局约束：
   - 版本地板：Node → `.nvmrc`；依赖 → `package.json`

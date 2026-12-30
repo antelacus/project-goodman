@@ -16,7 +16,7 @@
 
 ## Supabase
 
-- Run `npx supabase gen types typescript` after every migration to keep `src/lib/database/types.ts` in sync
+- Follow `.claude/commands/types.md` after every migration to refresh generated types safely
 - Verify schema changes work in Supabase before writing dependent code
 
 ## Database Security
@@ -57,7 +57,7 @@ A new function the app calls needs no grant: the default privileges give `servic
 
 ## ESLint & TypeScript Workarounds
 
-> Global principle: "Avoid `as any`; if unavoidable, add `// REASON: ...` comment" (see `~/.claude/CLAUDE.md`)
+> Project convention: "Avoid `as any`; if unavoidable, add `// REASON: ...` comment"
 > Below are **project-specific cases** where this applies.
 
 ### Justified `any` Cases in This Project
@@ -105,6 +105,6 @@ Quick reference: Architecture in `docs/`, file headers for complex files only, c
 - **Code**: English for all code (functions, variables, comments)
 - **User-facing content**: Chinese (中文) for UI strings, labels, business domain terms (财务指标名称)
 - **Documentation in `/docs`**: **Simplified Chinese (简体中文)** for all documents (PRDs, design docs, development tracks), while keeping code examples and technical terminology in English. `docs/DEPLOYMENT_CHECKLIST.md` is an exception.
-- **CLAUDE.md**: English (for broader accessibility)
+- **AGENTS.md**: English (for broader accessibility)
 - **CHANGELOG.md**: 中文 (Keep a Changelog 格式)
 - **README.md**: Chinese (中文) for user familiarization
